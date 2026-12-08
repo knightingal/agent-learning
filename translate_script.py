@@ -1,7 +1,8 @@
 import re
 import sys
 import time
-from deep_translator import GoogleTranslator
+from translate import translate
+# from deep_translator import GoogleTranslator
 
 def translate_srt(input_path: str, output_path: str):
     print(f"📂 读取文件: {input_path}")
@@ -11,7 +12,7 @@ def translate_srt(input_path: str, output_path: str):
     # 按标准 SRT 块分割
     blocks = re.split(r'\n\s*\n', raw.strip())
     translated_blocks = []
-    translator = GoogleTranslator(source='ja', target='zh-CN')
+    # translator = GoogleTranslator(source='ja', target='zh-CN')
 
     print(f"🔍 共检测到 {len(blocks)} 条字幕，开始翻译...\n")
     for idx, block in enumerate(blocks, 1):
@@ -29,7 +30,8 @@ def translate_srt(input_path: str, output_path: str):
             for line in raw_text.split('\n'):
                 if line.strip():
                     try:
-                        trans_lines.append(translator.translate(line))
+                        trans_result = translate(line)
+                        trans_lines.append(trans_result.content)
                     except Exception as e:
                         trans_lines.append(line)  # 异常则保留原文
                     # 避免 Google 免费接口限流
