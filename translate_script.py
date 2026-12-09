@@ -31,11 +31,14 @@ def translate_srt(input_path: str, output_path: str):
                 if line.strip():
                     try:
                         trans_result = translate(line)
-                        trans_lines.append(trans_result.content)
+                        if trans_result.safety_refused:
+                          trans_lines.append("[refused]" + line)
+                        else:
+                          trans_lines.append(trans_result.content)
                     except Exception as e:
                         trans_lines.append(line)  # 异常则保留原文
                     # 避免 Google 免费接口限流
-                    time.sleep(0.05)
+                    # time.sleep(0.05)
                 else:
                     trans_lines.append(line)
             translated_text = '\n'.join(trans_lines)
