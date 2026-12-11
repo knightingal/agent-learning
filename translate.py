@@ -18,7 +18,7 @@ llm = ChatOpenAI(
 )
 
 llm_deep = ChatOpenAI(
-  model="Qwen3.6-27B-Uncensored-HauhauCS-Aggressive-IQ3_M.gguf",
+  model="Qwen3.6-35B-A3B-Uncensored-HauhauCS-Aggressive-IQ3_M.gguf",
   api_key="0",  # If you prefer to pass api key in directly
   timeout=600,
   base_url="http://192.168.2.212:8080/v1"
