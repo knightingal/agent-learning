@@ -1,7 +1,7 @@
 import re
 import sys
 import time
-from translate import translate
+from translate import translate, translate_palmo
 # from deep_translator import GoogleTranslator
 
 def translate_srt(input_path: str, output_path: str):
@@ -30,7 +30,8 @@ def translate_srt(input_path: str, output_path: str):
             for line in raw_text.split('\n'):
                 if line.strip():
                     try:
-                        trans_result = translate(line)
+                        trans_result = translate_palmo(line)
+                        print("trans_result:" + trans_result.content)
                         if trans_result.safety_refused:
                           trans_lines.append("[refused]" + line)
                         else:

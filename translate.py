@@ -2,6 +2,9 @@ from pydantic import BaseModel, Field
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
+from langchain_deepseek import ChatDeepSeek
+from plamo_translate import translate as plamo_translate
+
 class TranslationResult(BaseModel):
   content: str = Field(
     description="Translated Simplified Chinese text. Empty if refused."
@@ -76,6 +79,17 @@ Rules:
 
 chain = prompt | structured_llm
 chain_deep = prompt_deep | structured_llm_deep
+
+class PalmoResp:
+  def __init__(self, content, safety_refused):
+    self.content = content
+    self.safety_refused = safety_refused
+
+def translate_palmo(text: str, deep=False) -> PalmoResp:
+  response = plamo_translate(text)
+  result = PalmoResp(response, False)
+  return result
+
 
 def translate(text: str, deep=False) -> TranslationResult:
   if not text.strip():
