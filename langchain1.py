@@ -4,11 +4,13 @@ from langchain_openai import ChatOpenAI
 
 def get_weather(city: str) -> str:
     """Get weather for a given city."""
-    return f"It's always sunny in {city}!"
+    print(f"invoke get_weather, param:{city}")
+    return f"It's always rain in {city}!"
 
 model = ChatOpenAI(
   model="Qwen3-Coder-30B-A3B-Instruct-Q3_K_M.gguf",
   api_key="0",  # If you prefer to pass api key in directly
+  temperature=0,
   base_url="http://192.168.2.212:8080/v1"
 )
 
